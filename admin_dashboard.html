@@ -1,0 +1,47 @@
+\
+<div class="card">
+  <h3>Initialization & Health</h3>
+  <div class="row">
+    <div><button onclick="call('init',{})">Initialize</button></div>
+    <div><button onclick="call('status',{})">Check Status</button></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Deploy ZIP → Apps Script</h3>
+  <div class="row">
+    <div class="col">
+      <label>Drive ZIP File ID</label>
+      <input id="zipId" placeholder="1AbCDEF..."/>
+    </div>
+    <div class="col">
+      <label>Target Script ID</label>
+      <input id="scriptId" placeholder="1QYbng..."/>
+    </div>
+  </div>
+  <div style="margin-top:10px">
+    <label><input type="checkbox" id="dryRun" checked> Dry-run first</label>
+    <button onclick="deploy()">Deploy</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Quick Tools</h3>
+  <div class="row">
+    <div class="col">
+      <label>AI Prompt (Gemini)</label>
+      <textarea id="aiPrompt" rows="3"></textarea>
+      <button onclick="aiCall()">Ask AI</button>
+    </div>
+    <div class="col">
+      <label>Geocode Address</label>
+      <input id="addr" placeholder="1600 Amphitheatre Pkwy, Mountain View, CA"/>
+      <button onclick="geo()">Geocode</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Output</h3>
+  <div id="out" class="log">Ready.</div>
+</div>

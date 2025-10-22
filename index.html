@@ -1,0 +1,50 @@
+\
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Pipeline Agent — Admin</title>
+  <?!= HtmlService.createHtmlOutputFromFile('interface/styles').getContent(); ?>
+</head>
+<body>
+  <header>
+    <button class="toggle" onclick="toggleSidebar()">☰</button>
+    <h1>Pipeline Agent — Admin</h1>
+  </header>
+  <main>
+    <aside id="aside"><?!= HtmlService.createHtmlOutputFromFile('interface/sidebar').getContent(); ?></aside>
+    <section class="content"><?!= HtmlService.createHtmlOutputFromFile('interface/admin_dashboard').getContent(); ?></section>
+  </main>
+
+<script>
+function toggleSidebar(){
+  var el = document.getElementById('aside');
+  if (el.classList.contains('hidden')) el.classList.remove('hidden'); else el.classList.add('hidden');
+}
+
+function call(task, payload) {
+  document.getElementById('out').innerText = "Running "+task+"…";
+  google.script.run.withSuccessHandler(function(res){
+    document.getElementById('out').innerText = JSON.stringify(res, null, 2);
+  }).withFailureHandler(function(err){
+    document.getElementById('out').innerText = "Error: " + err.message;
+  }).runTask(Object.assign({task}, payload||{}));
+}
+
+function deploy(){
+  const driveZipId = document.getElementById('zipId').value.trim();
+  const targetScriptId = document.getElementById('scriptId').value.trim();
+  const dryRun = document.getElementById('dryRun').checked;
+  call('deployZip', { driveZipId, targetScriptId, dryRun });
+}
+function aiCall(){
+  const prompt = document.getElementById('aiPrompt').value;
+  call('gemini', { prompt });
+}
+function geo(){
+  const addr = document.getElementById('addr').value;
+  call('geocode', { addr });
+}
+</script>
+</body>
+</html>
